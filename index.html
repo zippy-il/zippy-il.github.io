@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>מצטרפים ל-Zippy כשליחים</title>
+  <meta name="description" content="עובדים מתי שבא לכם, בלי משמרות ובלי בוס. השאירו פרטים ותהיו מהשליחים הראשונים באזור." />
+  <meta name="theme-color" content="#0E1F52" />
+  <meta property="og:title" content="מצטרפים ל-Zippy כשליחים" />
+  <meta property="og:description" content="רואים משלוח, מחליקים, נוסעים, מרוויחים. השאירו פרטים ותהיו מהראשונים באזור." />
+  <meta property="og:locale" content="he_IL" />
+  <meta property="og:image" content="https://ofirmazuz15-byte.github.io/zippy-join/og.jpg" />
+  <meta property="og:url" content="https://ofirmazuz15-byte.github.io/zippy-join/" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --night: #0E1F52; --night2: #16307A; --deep: #08133A; --road: #3E66C8; --sky: #5CC6FF;
+      --ink: #18222D; --ink2: #56616F; --line: #E4E8ED; --mineral: #F3F5F7; --cobalt: #2257D7; --ok: #237447;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: Heebo, system-ui, sans-serif; color: #fff; min-height: 100dvh;
+      background: radial-gradient(120% 70% at 50% 0%, var(--night2) 0%, var(--night) 55%, var(--deep) 100%) fixed;
+      overflow-x: hidden;
+    }
+    .roads { position: fixed; inset: 0; pointer-events: none; opacity: .28; z-index: 0; }
+    .wrap { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; padding: 28px 16px 48px; }
+    header { display: flex; align-items: center; gap: 12px; }
+    header img { width: 48px; height: 48px; border-radius: 12px; }
+    header b { font-size: 26px; font-weight: 900; letter-spacing: -.5px; }
+    h1 {
+      margin-top: 34px; font-size: clamp(44px, 13vw, 76px); line-height: .98; font-weight: 900; letter-spacing: -1.5px;
+      text-shadow: 0 6px 0 var(--deep), 0 14px 30px rgba(0,0,0,.4);
+    }
+    h1 em { font-style: normal; color: var(--sky); }
+    .lead { margin-top: 16px; font-size: 20px; line-height: 1.5; color: #D6E2FF; font-weight: 500; }
+    .points { list-style: none; padding: 0; margin-top: 22px; display: grid; gap: 10px; }
+    .points li { display: flex; gap: 12px; align-items: center; font-size: 18px; font-weight: 700; }
+    .points li::before { content: ''; width: 12px; height: 12px; border-radius: 6px; background: var(--sky); flex: none; box-shadow: 0 0 0 6px rgba(92,198,255,.18); }
+    .card {
+      margin-top: 30px; background: #fff; color: var(--ink); border-radius: 24px; padding: 22px 18px;
+      box-shadow: 0 30px 60px rgba(0,0,0,.4);
+    }
+    .card h2 { font-size: 24px; font-weight: 900; }
+    .card p.sub { font-size: 15px; color: var(--ink2); margin-top: 4px; }
+    label, .lbl { display: block; margin-top: 16px; font-size: 15px; font-weight: 700; color: var(--ink2); }
+    input[type=text], input[type=tel] {
+      width: 100%; margin-top: 6px; height: 54px; border-radius: 14px; border: 1px solid var(--line); background: var(--mineral);
+      padding: 0 14px; font: 700 18px Heebo, sans-serif; color: var(--ink);
+    }
+    input:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 1px; border-color: var(--cobalt); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .chips label { margin: 0; }
+    .chips input { position: absolute; opacity: 0; pointer-events: none; }
+    .chips span {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px; border-radius: 14px;
+      border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 16px; font-weight: 700; cursor: pointer;
+    }
+    .chips span::before { content: ''; width: 16px; height: 16px; border-radius: 8px; border: 1px solid #AEB8C5; background: #fff; }
+    .chips input:checked + span { background: #EDF2FD; border-color: var(--cobalt); color: var(--cobalt); }
+    .chips input:checked + span::before { border: 5px solid var(--cobalt); }
+    .chips input:focus-visible + span { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+    .consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; font-size: 14px; color: var(--ink2); font-weight: 500; line-height: 1.45; }
+    .consent input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--cobalt); flex: none; }
+    .consent a { color: var(--cobalt); }
+    button {
+      margin-top: 20px; width: 100%; min-height: 60px; border: 0; border-radius: 16px; background: var(--cobalt); color: #fff;
+      font: 900 21px Heebo, sans-serif; cursor: pointer;
+    }
+    button:active { transform: scale(.98); }
+    .err { color: #B84236; font-size: 14px; font-weight: 700; margin-top: 10px; min-height: 20px; }
+    .done { display: none; text-align: center; padding: 10px 0; }
+    .done .ok { width: 72px; height: 72px; border-radius: 36px; background: #EDF7F0; color: var(--ok); font-size: 40px; display: grid; place-items: center; margin: 0 auto 12px; }
+    .done h2 { font-size: 26px; }
+    .done p { margin-top: 6px; color: var(--ink2); font-size: 16px; }
+    .card.sent form { display: none; }
+    .card.sent .done { display: block; }
+    footer { margin-top: 26px; text-align: center; font-size: 13px; color: #9FB3E6; line-height: 1.6; }
+    footer a { color: #CFE0FF; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    @media (prefers-reduced-motion: no-preference) {
+      .rise { animation: rise .7s cubic-bezier(.16,1,.3,1) both; }
+      .rise:nth-child(2) { animation-delay: .08s; } .rise:nth-child(3) { animation-delay: .16s; } .rise:nth-child(4) { animation-delay: .24s; }
+      @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+    }
+  </style>
+</head>
+<body>
+  <svg class="roads" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M-20 170 C 120 140, 260 110, 420 50" fill="none" stroke="#3E66C8" stroke-width="10" stroke-linecap="round" />
+    <path d="M-20 620 C 120 540, 260 520, 420 490" fill="none" stroke="#3E66C8" stroke-width="10" stroke-linecap="round" />
+    <path d="M290 -20 C 310 200, 340 380, 440 540" fill="none" stroke="#3E66C8" stroke-width="10" stroke-linecap="round" />
+  </svg>
+
+  <div class="wrap">
+    <header class="rise"><img src="icon.png" alt="" /><b>Zippy</b></header>
+
+    <section class="rise" aria-labelledby="t">
+      <h1 id="t">מחליקים.<br />נוסעים.<br /><em>מרוויחים.</em></h1>
+      <p class="lead">Zippy מגייסת עכשיו את השליחים הראשונים ביבנה, רחובות, נס ציונה וראשון לציון. השאירו פרטים, ונעדכן אתכם ברגע שהאפליקציה עולה.</p>
+      <ul class="points">
+        <li>בלי משמרות ובלי בוס, עובדים מתי שבא לכם</li>
+        <li>רואים מראש כמה משלמים ולאן נוסעים</li>
+        <li>התשלום ישר אליכם, במזומן או בביט</li>
+      </ul>
+    </section>
+
+    <div class="card rise" id="card">
+      <form id="f" novalidate>
+        <h2>אני רוצה להצטרף</h2>
+        <p class="sub">לוקח 20 שניות. נחזור אליכם בווטסאפ.</p>
+
+        <label for="name">שם</label>
+        <input id="name" name="name" type="text" autocomplete="name" required />
+
+        <label for="phone">טלפון</label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-1234567" required />
+
+        <fieldset style="border:0;padding:0">
+          <legend class="sr-only">אזור</legend>
+          <div class="lbl" aria-hidden="true">אזור</div>
+          <div class="chips">
+            <label><input type="radio" name="area" value="יבנה" /><span>יבנה</span></label>
+            <label><input type="radio" name="area" value="רחובות" /><span>רחובות</span></label>
+            <label><input type="radio" name="area" value="נס ציונה" /><span>נס ציונה</span></label>
+            <label><input type="radio" name="area" value="ראשון לציון" /><span>ראשון לציון</span></label>
+            <label><input type="radio" name="area" value="אזור אחר" /><span>אחר</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset style="border:0;padding:0">
+          <legend class="sr-only">רכב</legend>
+          <div class="lbl" aria-hidden="true">על מה אתם נוסעים?</div>
+          <div class="chips">
+            <label><input type="radio" name="vehicle" value="קטנוע / אופנוע" /><span>קטנוע / אופנוע</span></label>
+            <label><input type="radio" name="vehicle" value="רכב פרטי" /><span>רכב פרטי</span></label>
+            <label><input type="radio" name="vehicle" value="רכב מסחרי" /><span>רכב מסחרי</span></label>
+          </div>
+        </fieldset>
+
+        <div class="consent">
+          <input id="age" type="checkbox" required />
+          <label for="age" style="margin:0;font-weight:500">אני בן/בת 18 ומעלה, עם רישיון נהיגה בתוקף, ומסכים/ה שיחזרו אליי בווטסאפ. <a href="https://ofirmazuz15-byte.github.io/zippy-legal/" target="_blank" rel="noopener">מדיניות פרטיות</a></label>
+        </div>
+
+        <button type="submit">אני בפנים ←</button>
+        <p class="err" id="err" role="alert"></p>
+      </form>
+
+      <div class="done" aria-live="polite">
+        <div class="ok">✓</div>
+        <h2>כמעט סיימנו!</h2>
+        <p>נפתח לכם ווטסאפ עם הפרטים. רק לחצו "שלח" ואנחנו נחזור אליכם.</p>
+        <button type="button" id="again">לא נפתח? לחצו כאן</button>
+      </div>
+    </div>
+
+    <footer>Zippy · שליחויות בישראל · <a href="https://ofirmazuz15-byte.github.io/zippy-legal/" target="_blank" rel="noopener">מדיניות פרטיות ותנאים</a></footer>
+  </div>
+
+  <script>
+    // מספר הווטסאפ — אותו מספר כמו בדף הראשי (src/config.ts)
+    var WHATSAPP_NUMBER = '972523317909';
+    // כשהאפליקציה בחנות: להדביק כאן את הקישור — והדף הופך אוטומטית מ"השאירו פרטים" ל"הורידו את האפליקציה".
+    var APP_STORE_URL = '';
+    var GOOGLE_PLAY_URL = '';
+    if (APP_STORE_URL || GOOGLE_PLAY_URL) {
+      var isAndroid = /android/i.test(navigator.userAgent);
+      var url = (isAndroid && GOOGLE_PLAY_URL) || APP_STORE_URL || GOOGLE_PLAY_URL;
+      document.querySelector('.lead').textContent = 'Zippy כבר כאן. מורידים, נרשמים כשליחים, ומתחילים לקבל משלוחים באזור.';
+      document.getElementById('card').innerHTML =
+        '<h2>מורידים ומתחילים</h2><p class="sub">ההרשמה כשליח נעשית בתוך האפליקציה, עם צילום רישיון.</p>' +
+        '<button type="button" onclick="location.href=\'' + url + '\'">להורדת Zippy ←</button>';
+    }
+    var form = document.getElementById('f');
+    var err = document.getElementById('err');
+    var link = '';
+    function val(n) { var el = form.querySelector('[name="' + n + '"]:checked'); return el ? el.value : ''; }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = form.name.value.trim();
+      var phone = form.phone.value.replace(/[^\d+]/g, '');
+      var area = val('area'), vehicle = val('vehicle');
+      if (!name) return show('נא למלא שם', form.name);
+      if (phone.replace(/\D/g, '').length < 9) return show('נא למלא מספר טלפון תקין', form.phone);
+      if (!area) return show('נא לבחור אזור');
+      if (!vehicle) return show('נא לבחור על מה אתם נוסעים');
+      if (!document.getElementById('age').checked) return show('נא לאשר גיל 18 ורישיון בתוקף', document.getElementById('age'));
+      err.textContent = '';
+      var text = 'היי Zippy, אני רוצה להצטרף כשליח/ה 🛵\nשם: ' + name + '\nטלפון: ' + phone + '\nאזור: ' + area + '\nרכב: ' + vehicle;
+      link = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+      document.getElementById('card').classList.add('sent');
+      window.location.href = link;
+    });
+    document.getElementById('again').addEventListener('click', function () { if (link) window.location.href = link; });
+    function show(msg, el) { err.textContent = msg; if (el) el.focus(); }
+  </script>
+</body>
+</html>
