@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>מצטרפים ל-Zippy כשליחים</title>
-  <meta name="description" content="עובדים מתי שבא לכם, בלי משמרות ובלי בוס. השאירו פרטים ותהיו מהשליחים הראשונים באזור." />
+  <meta name="description" content="Zippy כבר כאן. מורידים, נרשמים כשליחים ומתחילים לקבל משלוחים באזור." />
   <meta name="theme-color" content="#0E1F52" />
   <meta property="og:title" content="מצטרפים ל-Zippy כשליחים" />
-  <meta property="og:description" content="רואים משלוח, מחליקים, נוסעים, מרוויחים. השאירו פרטים ותהיו מהראשונים באזור." />
+  <meta property="og:description" content="Zippy כבר כאן. מורידים, נרשמים כשליחים ומתחילים לקבל משלוחים באזור." />
   <meta property="og:locale" content="he_IL" />
   <meta property="og:image" content="https://zippy-il.github.io/og.jpg" />
   <meta property="og:url" content="https://zippy-il.github.io/" />
@@ -171,7 +171,7 @@
     // מספר הווטסאפ — אותו מספר כמו בדף הראשי (src/config.ts)
     var WHATSAPP_NUMBER = '972523317909';
     // כשהאפליקציה בחנות: להדביק כאן את הקישור — והדף הופך אוטומטית מ"השאירו פרטים" ל"הורידו את האפליקציה".
-    var APP_STORE_URL = '';
+    var APP_STORE_URL = 'https://apps.apple.com/il/app/id6844021901';
     var GOOGLE_PLAY_URL = '';
     if (APP_STORE_URL || GOOGLE_PLAY_URL) {
       var isAndroid = /android/i.test(navigator.userAgent);
@@ -185,7 +185,7 @@
     var err = document.getElementById('err');
     var link = '';
     function val(n) { var el = form.querySelector('[name="' + n + '"]:checked'); return el ? el.value : ''; }
-    form.addEventListener('submit', function (e) {
+    if (form) form.addEventListener('submit', function (e) {
       e.preventDefault();
       var name = form.name.value.trim();
       var phone = form.phone.value.replace(/[^\d+]/g, '');
@@ -201,7 +201,7 @@
       document.getElementById('card').classList.add('sent');
       window.location.href = link;
     });
-    document.getElementById('again').addEventListener('click', function () { if (link) window.location.href = link; });
+    if (document.getElementById('again')) document.getElementById('again').addEventListener('click', function () { if (link) window.location.href = link; });
     function show(msg, el) { err.textContent = msg; if (el) el.focus(); }
   </script>
 </body>
