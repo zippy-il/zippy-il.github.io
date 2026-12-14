@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Zippy לעסקים – משלוחים באזור</title>
-  <meta name="description" content="מפרסמים משלוח בכמה לחיצות, שליח מהאזור לוקח אותו, ורואים אותו על המפה עד המסירה. בתקופת הפיילוט חינם לעסקים." />
+  <meta name="description" content="Zippy כבר באפסטור. מפרסמים משלוח בכמה לחיצות, שליח מהאזור לוקח, ורואים אותו על המפה עד המסירה. בתקופת הפיילוט חינם לעסקים." />
   <meta name="theme-color" content="#0E1F52" />
   <meta property="og:title" content="Zippy לעסקים – משלוחים באזור" />
   <meta property="og:description" content="שליח מהאזור, מעקב על המפה עד המסירה. בתקופת הפיילוט חינם לעסקים." />
@@ -101,7 +101,7 @@
 
     <section class="rise" aria-labelledby="t">
       <h1 id="t">שולחים.<br />עוקבים.<br /><em>רגועים.</em></h1>
-      <p class="lead">Zippy היא אפליקציה חדשה למשלוחים ביבנה, רחובות, נס ציונה, ראשון לציון ותל אביב. השאירו פרטים, ונשמור לעסק שלכם מקום בפיילוט.</p>
+      <p class="lead">Zippy כבר באפסטור. אפליקציה חדשה למשלוחים ביבנה, רחובות, נס ציונה, ראשון לציון ותל אביב. מורידים, נרשמים כעסק, ומפרסמים את המשלוח הראשון.</p>
       <ul class="points">
         <li>מפרסמים משלוח בכמה לחיצות, וכל השליחים באזור מקבלים התראה</li>
         <li>אתם והלקוח רואים את השליח על המפה עד המסירה</li>
@@ -111,92 +111,14 @@
     </section>
 
     <div class="card rise" id="card">
-      <form id="f" novalidate>
-        <h2>שמרו לי מקום</h2>
-        <p class="sub">לוקח 20 שניות. נחזור אליכם בווטסאפ.</p>
-
-        <label for="biz">שם העסק</label>
-        <input id="biz" name="biz" type="text" autocomplete="organization" required />
-
-        <label for="name">שם איש קשר</label>
-        <input id="name" name="name" type="text" autocomplete="name" required />
-
-        <label for="phone">טלפון</label>
-        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-1234567" required />
-
-        <fieldset style="border:0;padding:0">
-          <legend class="sr-only">אזור</legend>
-          <div class="lbl" aria-hidden="true">אזור</div>
-          <div class="chips">
-            <label><input type="radio" name="area" value="יבנה" /><span>יבנה</span></label>
-            <label><input type="radio" name="area" value="רחובות" /><span>רחובות</span></label>
-            <label><input type="radio" name="area" value="נס ציונה" /><span>נס ציונה</span></label>
-            <label><input type="radio" name="area" value="ראשון לציון" /><span>ראשון לציון</span></label>
-            <label><input type="radio" name="area" value="תל אביב" /><span>תל אביב</span></label>
-            <label><input type="radio" name="area" value="אזור אחר" /><span>אחר</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset style="border:0;padding:0">
-          <legend class="sr-only">כמה משלוחים בשבוע</legend>
-          <div class="lbl" aria-hidden="true">כמה משלוחים בערך בשבוע?</div>
-          <div class="chips">
-            <label><input type="radio" name="vehicle" value="עד 5" /><span>עד 5</span></label>
-            <label><input type="radio" name="vehicle" value="6–20" /><span>6–20</span></label>
-            <label><input type="radio" name="vehicle" value="יותר מ-20" /><span>יותר מ-20</span></label>
-          </div>
-        </fieldset>
-
-        <div class="consent">
-          <input id="age" type="checkbox" required />
-          <label for="age" style="margin:0;font-weight:500">מסכים/ה שיחזרו אליי בווטסאפ. <a href="https://ofirmazuz15-byte.github.io/zippy-legal/" target="_blank" rel="noopener">מדיניות פרטיות</a></label>
-        </div>
-
-        <button type="submit">שמרו לי מקום ←</button>
-        <p class="err" id="err" role="alert"></p>
-      </form>
-
-      <div class="done" aria-live="polite">
-        <div class="ok">✓</div>
-        <h2>כמעט סיימנו!</h2>
-        <p>נפתח לכם ווטסאפ עם הפרטים. רק לחצו "שלח" ואנחנו נחזור אליכם.</p>
-        <button type="button" id="again">לא נפתח? לחצו כאן</button>
-      </div>
+      <h2>מורידים ומתחילים</h2>
+      <p class="sub">נרשמים כעסק בתוך האפליקציה, ומפרסמים משלוח ראשון תוך דקות.</p>
+      <button type="button" onclick="location.href='https://apps.apple.com/il/app/id6844021901'">להורדת Zippy ←</button>
+      <p class="sub" style="margin-top:14px;margin-bottom:0">כרגע לאייפון. אנדרואיד בדרך.<br>שאלות? <a href="https://wa.me/972523317909?text=%D7%94%D7%99%D7%99%20Zippy%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%94%D7%A4%D7%99%D7%99%D7%9C%D7%95%D7%98%20%D7%9C%D7%A2%D7%A1%D7%A7%D7%99%D7%9D" style="color:var(--sky)">כתבו לנו בווטסאפ</a></p>
     </div>
 
     <footer>Zippy · משלוחים באזור · <a href="../">רוצים להיות שליחים?</a> · <a href="https://ofirmazuz15-byte.github.io/zippy-legal/" target="_blank" rel="noopener">מדיניות פרטיות ותנאים</a></footer>
   </div>
 
-  <script>
-    // מספר הווטסאפ — אותו מספר כמו בדף הראשי (src/config.ts)
-    var WHATSAPP_NUMBER = '972523317909';
-    // כשהאפליקציה בחנות: להדביק כאן את הקישור — והדף הופך אוטומטית מ"השאירו פרטים" ל"הורידו את האפליקציה".
-    var APP_STORE_URL = '';
-    var GOOGLE_PLAY_URL = '';
-    var form = document.getElementById('f');
-    var err = document.getElementById('err');
-    var link = '';
-    function val(n) { var el = form.querySelector('[name="' + n + '"]:checked'); return el ? el.value : ''; }
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var biz = form.biz.value.trim();
-      var name = form.name.value.trim();
-      var phone = form.phone.value.replace(/[^\d+]/g, '');
-      var area = val('area'), vehicle = val('vehicle');
-      if (!biz) return show('נא למלא שם עסק', form.biz);
-      if (!name) return show('נא למלא שם איש קשר', form.name);
-      if (phone.replace(/\D/g, '').length < 9) return show('נא למלא מספר טלפון תקין', form.phone);
-      if (!area) return show('נא לבחור אזור');
-      if (!vehicle) return show('נא לבחור כמה משלוחים בשבוע');
-      if (!document.getElementById('age').checked) return show('נא לאשר שנחזור אליכם בווטסאפ', document.getElementById('age'));
-      err.textContent = '';
-      var text = 'היי Zippy, אשמח להצטרף לפיילוט לעסקים 📦\nעסק: ' + biz + '\nאיש קשר: ' + name + '\nטלפון: ' + phone + '\nאזור: ' + area + '\nמשלוחים בשבוע: ' + vehicle;
-      link = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
-      document.getElementById('card').classList.add('sent');
-      window.location.href = link;
-    });
-    document.getElementById('again').addEventListener('click', function () { if (link) window.location.href = link; });
-    function show(msg, el) { err.textContent = msg; if (el) el.focus(); }
-  </script>
 </body>
 </html>
